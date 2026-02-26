@@ -62,7 +62,7 @@ export async function activate(ctx) {
     // Create the full modal
     _createModal();
 
-    // Add sidebar button if container exists
+    // Add sidebar button
     const container = ctx.getContainer();
     if (container) {
         container.innerHTML = `
@@ -72,6 +72,17 @@ export async function activate(ctx) {
             </button>
         `;
         container.querySelector('.pomodoro-sidebar-btn')?.addEventListener('click', _toggleModal);
+    } else {
+        // No container in index.html — dynamically add to sidebar action grid
+        const sidebarGrid = document.querySelector('.sidebar-action-grid');
+        if (sidebarGrid) {
+            const btn = document.createElement('button');
+            btn.className = 'sidebar-action-btn pomodoro-sidebar-btn';
+            btn.title = 'Pomodoro Timer';
+            btn.innerHTML = `<i class="fa fa-clock-o" aria-hidden="true"></i><span class="sidebar-action-label">Pomodoro</span>`;
+            btn.addEventListener('click', _toggleModal);
+            sidebarGrid.prepend(btn);
+        }
     }
 
     // Also listen for a global keyboard shortcut event
@@ -89,6 +100,9 @@ export function deactivate() {
     _modalEl?.remove();
     _miniTimerEl?.remove();
     _styleEl?.remove();
+
+    // Remove dynamically added sidebar button
+    document.querySelector('.pomodoro-sidebar-btn')?.remove();
 
     _modalEl = null;
     _miniTimerEl = null;

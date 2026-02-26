@@ -1,0 +1,13 @@
+{
+    "id": "my-plugin",
+    "name": "My Plugin",
+    "description": "A brief description of what this plugin does.",
+    "version": "1.0.0",
+    "author": "Your Name",
+    "repository": "",
+    "category": "productivity",
+    "icon": "fa-puzzle-piece",
+    "featureIds": ["myPlugin"],
+    "minAppVersion": "0.1.0",
+    "dependencies": []
+}

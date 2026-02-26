@@ -1,0 +1,99 @@
+# ATLAS Face — Community Plugins
+
+Official community plugins repository for [ATLAS Face](https://github.com/Samurai412/atlasface), the learning app for a new era of thinkers.
+
+## 📦 Available Plugins
+
+| Plugin | Category | Status | Description |
+|--------|----------|--------|-------------|
+| [Pomodoro Focus Timer](plugins/pomodoro-timer/) | productivity | ✅ Published | Pomodoro technique timer with work/break cycles and session tracking |
+| Flashcard Themes | lesson | 🔜 Planned | Custom visual themes for flashcards |
+| Advanced Study Statistics | visualization | 🔜 Planned | Deep analytics on study habits |
+| Collaborative Decks | service | 🔜 Planned | Share flashcard decks with study groups |
+| AI Mnemonic Generator | lesson | 🔜 Planned | AI-generated memory techniques |
+
+## 🚀 Installing Plugins
+
+1. Open ATLAS Face
+2. Click the **puzzle piece** icon in the sidebar (Plugin Marketplace)
+3. Browse the **Community** tab
+4. Click **Install** on any plugin
+
+Or manually:
+1. Download the plugin folder from this repo
+2. Copy it to your ATLAS Face community-plugins directory
+3. Restart the app
+
+## 🔧 Creating Your Own Plugin
+
+See the full [Plugin Development Guide](https://github.com/Samurai412/studyworld/blob/master/docs/PLUGIN_DEVELOPMENT.md).
+
+### Quick Start
+
+```bash
+# 1. Clone this repo
+git clone https://github.com/Samurai412/atlasface-plugins.git
+cd atlasface-plugins
+
+# 2. Copy the template
+cp -r _template plugins/my-plugin
+
+# 3. Edit manifest.json and plugin.js
+# 4. Test locally (see Development Guide)
+# 5. Submit a PR!
+```
+
+### Plugin Structure
+
+```
+plugins/my-plugin/
+├── manifest.json    # Plugin metadata
+├── plugin.js        # Main entry point (activate/deactivate)
+├── styles.css       # Optional styles
+└── README.md        # Plugin documentation
+```
+
+### manifest.json
+
+```json
+{
+    "id": "my-plugin",
+    "name": "My Plugin",
+    "description": "What it does",
+    "version": "1.0.0",
+    "author": "Your Name",
+    "category": "productivity",
+    "icon": "fa-puzzle-piece",
+    "featureIds": ["myPlugin"],
+    "minAppVersion": "0.1.0"
+}
+```
+
+## 📋 Plugin Categories
+
+- **sidebar** — Adds a sidebar panel or quick action
+- **lesson** — Enhances the card/lesson experience
+- **modal** — Adds a new modal/overlay
+- **visualization** — Charts, graphs, data views
+- **productivity** — Timers, planners, focus tools
+- **service** — Backend integrations, sync, sharing
+
+## 🤝 Contributing
+
+1. Fork this repository
+2. Create your plugin in `plugins/your-plugin-name/`
+3. Include a `manifest.json`, `plugin.js`, and `README.md`
+4. Test your plugin locally with ATLAS Face
+5. Submit a Pull Request
+
+### Guidelines
+
+- Keep plugins self-contained (no external dependencies unless necessary)
+- Use the `ctx` (PluginContext) API for all app interactions
+- Clean up in `deactivate()` — remove DOM elements, clear timers, etc.
+- Follow the existing code style
+- Include a README with usage instructions
+
+## 📄 License
+
+Community plugins are individually licensed by their authors. The catalog infrastructure is MIT licensed.

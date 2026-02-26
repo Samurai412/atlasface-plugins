@@ -62,18 +62,16 @@ export async function activate(ctx) {
     // Create the full modal
     _createModal();
 
-    // Add sidebar button
-    const container = ctx.getContainer();
-    if (container) {
-        container.innerHTML = `
-            <button class="sidebar-action-btn pomodoro-sidebar-btn" title="Pomodoro Timer">
-                <i class="fa fa-clock-o" aria-hidden="true"></i>
-                <span class="sidebar-action-label">Pomodoro</span>
-            </button>
-        `;
-        container.querySelector('.pomodoro-sidebar-btn')?.addEventListener('click', _toggleModal);
+    // Add sidebar button via context API (preferred) or fallback to manual DOM
+    if (typeof ctx.addSidebarButton === 'function') {
+        ctx.addSidebarButton({
+            icon: 'fa-clock-o',
+            label: 'Pomodoro',
+            title: 'Pomodoro Timer (Alt+P)',
+            onClick: _toggleModal,
+        });
     } else {
-        // No container in index.html — dynamically add to sidebar action grid
+        // Fallback: manually add to sidebar action grid
         const sidebarGrid = document.querySelector('.sidebar-action-grid');
         if (sidebarGrid) {
             const btn = document.createElement('button');
@@ -83,6 +81,11 @@ export async function activate(ctx) {
             btn.addEventListener('click', _toggleModal);
             sidebarGrid.prepend(btn);
         }
+    }
+
+    // Register keyboard shortcut via context API or fallback
+    if (typeof ctx.registerKeybind === 'function') {
+        ctx.registerKeybind('Alt+P', _toggleModal, 'Toggle Pomodoro Timer');
     }
 
     // Also listen for a global keyboard shortcut event

@@ -2,7 +2,7 @@
     "id": "pomodoro-timer",
     "name": "Pomodoro Focus Timer",
     "description": "A Pomodoro technique timer with customizable work/break cycles, ambient sounds, and session tracking. Stay focused and track your study sessions.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "Samurai412",
     "repository": "https://github.com/Samurai412/atlasface-plugins",
     "category": "productivity",

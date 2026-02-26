@@ -67,7 +67,7 @@ export async function activate(ctx) {
         ctx.addSidebarButton({
             icon: 'fa-clock-o',
             label: 'Pomodoro',
-            title: 'Pomodoro Timer (Alt+P)',
+            title: 'Pomodoro Timer (Ctrl+Shift+P)',
             onClick: _toggleModal,
         });
     } else {
@@ -85,7 +85,7 @@ export async function activate(ctx) {
 
     // Register keyboard shortcut via context API or fallback
     if (typeof ctx.registerKeybind === 'function') {
-        ctx.registerKeybind('Alt+P', _toggleModal, 'Toggle Pomodoro Timer');
+        ctx.registerKeybind('Ctrl+Shift+P', _toggleModal, 'Toggle Pomodoro Timer');
     }
 
     // Also listen for a global keyboard shortcut event

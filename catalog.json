@@ -11,6 +11,7 @@
             "repository": "https://github.com/Samurai412/atlasface-plugins",
             "downloadUrl": "https://raw.githubusercontent.com/Samurai412/atlasface-plugins/master/plugins/pomodoro-timer/plugin.js",
             "manifestUrl": "https://raw.githubusercontent.com/Samurai412/atlasface-plugins/master/plugins/pomodoro-timer/manifest.json",
+            "readmeUrl": "https://raw.githubusercontent.com/Samurai412/atlasface-plugins/master/plugins/pomodoro-timer/README.md",
             "category": "productivity",
             "icon": "fa-clock-o",
             "featureIds": ["pomodoroTimer"],

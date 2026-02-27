@@ -12,7 +12,7 @@
  * - Session history saved to localStorage
  * 
  * @author Samurai412
- * @version 1.0.0
+ * @version 1.0.4
  */
 
 // ─── State ──────────────────────────────────────────────────────────────────
@@ -67,7 +67,7 @@ export async function activate(ctx) {
         ctx.addSidebarButton({
             icon: 'fa-clock-o',
             label: 'Pomodoro',
-            title: 'Pomodoro Timer (Ctrl+Shift+P)',
+            title: 'Pomodoro Timer (Ctrl+Shift+T)',
             onClick: _toggleModal,
         });
     } else {
@@ -83,9 +83,30 @@ export async function activate(ctx) {
         }
     }
 
-    // Register keyboard shortcut via context API or fallback
+    // Register keyboard shortcut (Ctrl+Shift+T for Timer)
     if (typeof ctx.registerKeybind === 'function') {
-        ctx.registerKeybind('Ctrl+Shift+P', _toggleModal, 'Toggle Pomodoro Timer');
+        ctx.registerKeybind('Ctrl+Shift+T', _toggleModal, 'Toggle Pomodoro Timer');
+    }
+
+    // Register with command palette if available
+    if (typeof ctx.registerCommand === 'function') {
+        ctx.registerCommand({
+            id: 'pomodoro-toggle',
+            title: 'Toggle Pomodoro Timer',
+            subtitle: 'Open or close the Pomodoro focus timer',
+            icon: 'fa-clock-o',
+            shortcut: 'Ctrl+Shift+T',
+            group: 'Plugins',
+            action: _toggleModal,
+        });
+        ctx.registerCommand({
+            id: 'pomodoro-start',
+            title: 'Start Pomodoro Work Session',
+            subtitle: 'Begin a 25-minute focus session',
+            icon: 'fa-play',
+            group: 'Plugins',
+            action: () => { _showModal(); _startTimer('work'); },
+        });
     }
 
     // Also listen for a global keyboard shortcut event

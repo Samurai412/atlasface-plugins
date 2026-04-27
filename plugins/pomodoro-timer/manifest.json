@@ -8,6 +8,7 @@
     "category": "productivity",
     "icon": "fa-clock-o",
     "featureIds": ["pomodoroTimer"],
+    "permissions": ["ui:sidebar", "ui:toolbar", "commands:register", "keybinds:register", "storage:local"],
     "minAppVersion": "0.1.0",
     "dependencies": [],
     "tags": ["timer", "focus", "pomodoro", "productivity"]

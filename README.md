@@ -28,6 +28,8 @@ Or manually:
 
 See the full [Plugin Development Guide](https://github.com/Samurai412/studyworld/blob/master/docs/PLUGIN_DEVELOPMENT.md).
 
+Community plugins must declare every capability they use in `manifest.json`. Missing permissions fail closed in supported ATLAS Face versions.
+
 ### Quick Start
 
 ```bash
@@ -58,6 +60,7 @@ plugins/my-plugin/
 ```json
 {
     "id": "my-plugin",
+    "apiVersion": 1,
     "name": "My Plugin",
     "description": "What it does",
     "version": "1.0.0",
@@ -65,6 +68,7 @@ plugins/my-plugin/
     "category": "productivity",
     "icon": "fa-puzzle-piece",
     "featureIds": ["myPlugin"],
+    "permissions": ["ui:sidebar", "commands:register"],
     "minAppVersion": "0.1.0"
 }
 ```

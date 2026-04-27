@@ -1,5 +1,6 @@
 {
     "id": "my-plugin",
+    "apiVersion": 1,
     "name": "My Plugin",
     "description": "A brief description of what this plugin does.",
     "version": "1.0.0",
@@ -8,6 +9,7 @@
     "category": "productivity",
     "icon": "fa-puzzle-piece",
     "featureIds": ["myPlugin"],
+    "permissions": ["ui:sidebar", "commands:register"],
     "minAppVersion": "0.1.0",
     "dependencies": []
 }

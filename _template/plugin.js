@@ -2,25 +2,32 @@
  * Plugin Template
  * ===============
  * Copy this folder to create a new plugin.
- * See docs/PLUGIN_DEVELOPMENT.md for the full guide.
+ * See README.md and sdk/plugin-api.d.ts in this repository for the public API.
  */
 
 /**
  * Called when the plugin loads (feature is enabled).
- * @param {Object} ctx - Plugin context with state, services, events, DOM container
+ * @param {import('../sdk/plugin-api').PluginContext} ctx
  */
 export async function activate(ctx) {
     console.log(`[${ctx.pluginId}] Activating...`);
 
-    const container = ctx.getContainer();
-    if (container) {
-        container.innerHTML = `
-            <button class="sidebar-action-btn" title="My Plugin">
-                <i class="fa fa-puzzle-piece" aria-hidden="true"></i>
-                <span class="sidebar-action-label">Plugin</span>
-            </button>
-        `;
-    }
+    ctx.addSidebarButton({
+        label: 'My Plugin',
+        title: 'My Plugin',
+        onClick: () => ctx.showToast('Hello from My Plugin', 'info'),
+    });
+
+    ctx.registerCommand({
+        id: 'my-action',
+        title: 'Run My Plugin Action',
+        group: 'Plugins',
+        action: () => ctx.showToast('Command executed', 'success'),
+    });
+
+    ctx.on('app:ready', () => {
+        console.log('[MyPlugin] App ready event received');
+    });
 }
 
 /**

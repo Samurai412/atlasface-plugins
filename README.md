@@ -26,7 +26,16 @@ Or manually:
 
 ## 🔧 Creating Your Own Plugin
 
-See the full [Plugin Development Guide](https://github.com/Samurai412/studyworld/blob/master/docs/PLUGIN_DEVELOPMENT.md).
+This repository is the public home for plugin authors. You do **not** need the ATLAS Face app source to build a plugin.
+
+Use:
+
+- [`sdk/plugin-api.d.ts`](sdk/plugin-api.d.ts) for the public `PluginContext` and manifest types
+- [`sdk/plugin-contract.mjs`](sdk/plugin-contract.mjs) to validate manifests in local tooling or CI
+- [`_template/`](_template/) as the starter plugin
+- The full [Plugin Development Guide](https://github.com/Samurai412/studyworld/blob/master/PLUGIN_DEVELOPMENT.md) for deeper runtime notes
+
+Community plugins must declare every capability they use in `manifest.json`. Missing permissions fail closed in supported ATLAS Face versions.
 
 Community plugins must declare every capability they use in `manifest.json`. Missing permissions fail closed in supported ATLAS Face versions.
 
@@ -41,7 +50,9 @@ cd atlasface-plugins
 cp -r _template plugins/my-plugin
 
 # 3. Edit manifest.json and plugin.js
-# 4. Test locally (see Development Guide)
+# 4. Optional: validate your manifest
+node scripts/validate-manifest.mjs plugins/my-plugin/manifest.json
+
 # 5. Submit a PR!
 ```
 

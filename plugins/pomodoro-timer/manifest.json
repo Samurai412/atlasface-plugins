@@ -4,7 +4,7 @@
     "description": "A Pomodoro technique timer with customizable work/break cycles, ambient sounds, and session tracking. Stay focused and track your study sessions.",
     "version": "1.0.4",
     "author": "Samurai412",
-    "repository": "https://github.com/Samurai412/atlasface-plugins",
+    "repository": "https://github.com/Resistance-Labs-Tech/atlasface-plugins",
     "category": "productivity",
     "icon": "fa-clock-o",
     "featureIds": ["pomodoroTimer"],

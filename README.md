@@ -41,7 +41,7 @@ Community plugins must declare every capability they use in `manifest.json`. Mis
 
 ```bash
 # 1. Clone this repo
-git clone https://github.com/Samurai412/atlasface-plugins.git
+git clone https://github.com/Resistance-Labs-Tech/atlasface-plugins.git
 cd atlasface-plugins
 
 # 2. Copy the template
